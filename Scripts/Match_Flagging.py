@@ -28,7 +28,6 @@ print(f"Total Matched: {len(All_Matches)}")
 
 fermi_source_types = [x.strip() for x in Spatial_Matches['Fermi_Class'].tolist() + Id_Only_Match['Fermi_Class'].tolist()]
 swift_source_types = Spatial_Matches['Swift_Class'].tolist() + Id_Only_Match['Swift_Class'].tolist()
-
 Fermi_Blazars = ['BCU','BLL','FSRQ','fsrq','bll','bcu']
 Swift_Blazars = ['BZQ','BZB','BZG','BZU', 'Beamed AGN', 'FSRQ', 'BZQ/Lense']
 
@@ -98,7 +97,10 @@ for i in range(len(All_Matches)):
                 Flags.append('M')
             elif fermi_source_types[i] not in Fermi_Types[x] and swift_source_types[i] in Swift_Types[x]:
                 if (fermi_source_types[i] in ['bll', 'bcu'] and swift_source_types[i] in ['Sy1', 'Sy1.9', 'Sy1.5']) or (fermi_source_types[i] == 'MSP' and swift_source_types[i] == 'LMXB'):
-                    Flags.append('A')
+                    if All_Matches[i][0] == 'NGC 4151':
+                        Flags.append('F')
+                    else:
+                        Flags.append('A')
                 
                 elif fermi_source_types[i] not in Fermi_Unknown and swift_source_types[i] not in Swift_Unknown:
                     Flags.append('F')
