@@ -82,7 +82,7 @@ for i in range(len(All_Matches)):
             if fermi_source_types[i] in Fermi_Types[x] and swift_source_types[i] in Swift_Types[x]:
                 Flags.append('M') 
             elif fermi_source_types[i] not in Fermi_Types[x] and swift_source_types[i] in Swift_Types[x]:
-                if fermi_source_types[i] == 'agn' and swift_source_types[i] == 'Sy1':
+                if (fermi_source_types[i] == 'AGN' and swift_source_types[i] == 'Sy1') or (fermi_source_types[i] == 'agn' and swift_source_types[i] == 'Sy1'):
                     Flags.append('M')
                                     
                 elif fermi_source_types[i] not in Fermi_Unknown and swift_source_types[i] not in Swift_Unknown:
@@ -103,7 +103,12 @@ for i in range(len(All_Matches)):
                         Flags.append('A')
                 
                 elif fermi_source_types[i] not in Fermi_Unknown and swift_source_types[i] not in Swift_Unknown:
-                    Flags.append('F')
+                    if All_Matches[i] == ('SNR G068.8+02.6', 'PSR J1952+3252'):
+                        Flags.append('D')
+                    else:
+                        Flags.append('F')
+                    
+                    
                     
 
         if fermi_source_types[i] in Fermi_Unknown or swift_source_types[i] in Swift_Unknown:

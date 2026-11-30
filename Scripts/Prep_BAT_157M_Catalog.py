@@ -25,6 +25,12 @@ SED_data_ordered.remove_column('BAT_name')
 Source_Names_Table = Table([Source_id, Source_Names], names=['Index', 'BAT_name'])
 
 Swift_157M_catalog_FITS = hstack([Source_Names_Table,Swift_157M_catalog,SED_data_ordered])
+
+Swift_157M_colnames = Swift_157M_catalog_FITS.colnames
+Swift_157M_colnames[-2], Swift_157M_colnames[-1] = Swift_157M_colnames[-1], Swift_157M_colnames[-2]
+Swift_157M_catalog_FITS = Swift_157M_catalog_FITS[Swift_157M_colnames]
+
+print(Swift_157M_catalog_FITS.colnames)
 Swift_157M_catalog_FITS.remove_columns(['BAT Name (a)', '#'])
 
 Swift_157M_catalog_FITS.rename_columns(Swift_157M_catalog_FITS.colnames ,['Index', 'BAT_NAME', 'RA', 'DEC', 'SNR', 'COUNTERPART_NAME', 'CTPT_RA', 'CTPT_DEC', 'FLUX', 'FLUX_ERR', 'GAMMA', 'GAMMA_ERR', 'CHI_SQ_R', 'REDSHIFT', 'LUM', 'ASSOC_STERN', 'CL2', 'TYPE', 'Energy', 'Energy_err', 'Spectral_Flux', 'Spectral_Flux_err'])
@@ -39,6 +45,8 @@ Swift_157M_catalog_FITS['Energy'].unit = 'keV'
 Swift_157M_catalog_FITS['Energy_err'].unit = 'keV'
 Swift_157M_catalog_FITS['Spectral_Flux'].unit = 'keV / (s cm2)'
 Swift_157M_catalog_FITS['Spectral_Flux_err'].unit = 'keV / (s cm2)'
+
+print(Swift_157M_catalog_FITS['Spectral_Flux_err'].tolist())
 
 Swift_157M_catalog_FITS.write(catalog_dir + 'Swift_BAT_157m_Catalog_FITS.fits', overwrite=True)
 
